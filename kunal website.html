@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunal | Personal Portfolio</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration for Dark Mode & Font -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
+
+    <!-- ========================================== -->
+    <!-- 1. STICKY NAVIGATION BAR                   -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Brand / Logo -->
+                <a href="#home" class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm font-bold shadow-sm">K</span>
+                    <span>Kunal<span class="text-indigo-600 dark:text-indigo-400">.</span></span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">Home</a>
+                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">About</a>
+                    <a href="#skills" class="text-sm font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">Skills</a>
+                    <a href="#projects" class="text-sm font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">Projects</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Controls: Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <!-- Light / Dark Mode Toggle Button -->
+                    <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode"
+                        class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="theme-icon-sun" class="hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="theme-icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+                        class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all">
+                        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="menu-icon-close" class="hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Home</a>
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">About</a>
+            <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Skills</a>
+            <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Projects</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ========================================== -->
+        <!-- 2. HERO SECTION                            -->
+        <!-- ========================================== -->
+        <section id="home" class="relative overflow-hidden py-20 sm:py-28 lg:py-32">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
+                    
+                    <!-- Hero Text Content -->
+                    <div class="text-center lg:text-left max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-6">
+                            <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                            Available for opportunities
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400">Kunal</span>
+                        </h1>
+
+                        <!-- Tagline: Edit this to match your role -->
+                        <p class="mt-4 text-lg sm:text-xl font-medium text-slate-600 dark:text-slate-300">
+                            Student &bull; Developer &bull; Tech Enthusiast
+                        </p>
+
+                        <p class="mt-4 text-base text-slate-500 dark:text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                            I love building clean, user-friendly websites and exploring new technologies to solve everyday problems through code and design.
+                        </p>
+
+                        <!-- Call-to-Action Buttons -->
+                        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="#projects" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all transform hover:-translate-y-0.5 text-center">
+                                View Projects
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 text-slate-800 dark:text-slate-100 font-semibold shadow-sm transition-all transform hover:-translate-y-0.5 text-center">
+                                Contact Me
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder Avatar / Initials Badge -->
+                    <div class="relative flex-shrink-0">
+                        <div class="w-48 h-48 sm:w-60 sm:h-60 rounded-3xl bg-gradient-to-br from-indigo-500 via-violet-500 to-purple-600 p-1 shadow-2xl shadow-indigo-500/20 rotate-3 hover:rotate-0 transition-transform duration-500">
+                            <div class="w-full h-full rounded-[20px] bg-slate-900 dark:bg-slate-950 flex flex-col items-center justify-center text-white">
+                                <span class="text-6xl sm:text-7xl font-extrabold tracking-tighter bg-clip-text text-transparent bg-gradient-to-br from-white to-indigo-200">
+                                    K
+                                </span>
+                                <span class="mt-2 text-xs uppercase tracking-widest text-indigo-300 font-semibold">
+                                    Portfolio
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. ABOUT ME SECTION                        -->
+        <!-- ========================================== -->
+        <section id="about" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">About Me</h2>
+                    <div class="w-16 h-1 bg-indigo-600 dark:bg-indigo-400 mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <!-- Easy-to-edit Bio Card -->
+                <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Hello! I'm <strong class="text-slate-900 dark:text-white font-semibold">Kunal</strong>, a passionate learner and aspiring software developer. I enjoy turning creative ideas into functional web applications and learning how modern software works under the hood.
+                    </p>
+                    <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                        When I'm not coding or studying, you can find me exploring new tech tools, designing clean user interfaces, or working on personal side projects to sharpen my problem-solving skills.
+                    </p>
+
+                    <!-- Quick Highlights -->
+                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800">
+                        <div class="p-4 rounded-xl bg-white dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/50">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Focus</p>
+                            <p class="mt-1 font-medium text-slate-900 dark:text-white">Web Development</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/50">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Interests</p>
+                            <p class="mt-1 font-medium text-slate-900 dark:text-white">UI Design & Coding</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/50">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Status</p>
+                            <p class="mt-1 font-medium text-slate-900 dark:text-white">Open to Collaborate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 4. SKILLS SECTION                          -->
+        <!-- ========================================== -->
+        <section id="skills" class="py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">My Skills</h2>
+                    <p class="mt-3 text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
+                        Technologies and core skills I use to bring ideas to life.
+                    </p>
+                    <div class="w-16 h-1 bg-indigo-600 dark:bg-indigo-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Skills Grid: Easily add or remove skill cards here -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Skill Card 1 -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-400 dark:hover:border-indigo-500 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
+                            &lt;/&gt;
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">HTML &amp; CSS</h3>
+                        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Building semantic, accessible, and responsive layouts with modern CSS and Tailwind.</p>
+                    </div>
+
+                    <!-- Skill Card 2 -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-400 dark:hover:border-indigo-500 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
+                            JS
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">JavaScript</h3>
+                        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Creating interactive web experiences, DOM manipulation, and clean client-side logic.</p>
+                    </div>
+
+                    <!-- Skill Card 3 -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-400 dark:hover:border-indigo-500 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
+                            Py
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Python</h3>
+                        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Writing clean scripts, automating tasks, and learning data structures &amp; algorithms.</p>
+                    </div>
+
+                    <!-- Skill Card 4 -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-400 dark:hover:border-indigo-500 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-pink-50 dark:bg-pink-950/50 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
+                            UI
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">UI Design</h3>
+                        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Designing intuitive, aesthetically pleasing interfaces with strong typography and spacing.</p>
+                    </div>
+
+                    <!-- Skill Card 5 -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-400 dark:hover:border-indigo-500 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
+                            PS
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Problem Solving</h3>
+                        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Breaking down complex challenges into simple, logical, and efficient solutions.</p>
+                    </div>
+
+                    <!-- Skill Card 6 -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-400 dark:hover:border-indigo-500 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-violet-50 dark:bg-violet-950/50 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
+                            Git
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Git &amp; GitHub</h3>
+                        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Managing code versions, collaborating on repositories, and deploying projects.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 5. PROJECTS SECTION                        -->
+        <!-- ========================================== -->
+        <section id="projects" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Featured Projects</h2>
+                    <p class="mt-3 text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
+                        A few sample projects I've worked on. Replace these with your own work!
+                    </p>
+                    <div class="w-16 h-1 bg-indigo-600 dark:bg-indigo-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Project Card 1 -->
+                    <article class="flex flex-col justify-between rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="h-44 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center p-6">
+                            <span class="text-white/90 text-xl font-bold tracking-wide">Task Manager App</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Smart To-Do List</h3>
+                                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    A clean and minimal task manager web app that helps students organize daily homework, deadlines, and study goals.
+                                </p>
+                                <!-- Tags -->
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">HTML</span>
+                                    <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">CSS</span>
+                                    <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">JavaScript</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+                                <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300">
+                                    View Project
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 2 -->
+                    <article class="flex flex-col justify-between rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="h-44 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center p-6">
+                            <span class="text-white/90 text-xl font-bold tracking-wide">Weather Dashboard</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Live Weather App</h3>
+                                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    A responsive weather application that displays real-time temperature, humidity, and forecasts for any city around the world.
+                                </p>
+                                <!-- Tags -->
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">JavaScript</span>
+                                    <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">API</span>
+                                    <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Tailwind</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+                                <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300">
+                                    View Project
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 3 -->
+                    <article class="flex flex-col justify-between rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="h-44 bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center p-6">
+                            <span class="text-white/90 text-xl font-bold tracking-wide">Python Quiz Tool</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Interactive Quiz App</h3>
+                                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    A fun multiple-choice quiz application with instant score tracking, timer support, and customizable question banks.
+                                </p>
+                                <!-- Tags -->
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Python</span>
+                                    <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">UI Design</span>
+                                    <span class="px-2.5 py-1 text-xs font-medium rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Logic</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+                                <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300">
+                                    View Project
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 6. CONTACT SECTION                         -->
+        <!-- ========================================== -->
+        <section id="contact" class="py-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Get In Touch</h2>
+                    <p class="mt-3 text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
+                        Have a question or want to work together? Send me a message below!
+                    </p>
+                    <div class="w-16 h-1 bg-indigo-600 dark:bg-indigo-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    
+                    <!-- Confirmation Message Box (Hidden by default) -->
+                    <div id="form-success" class="hidden mb-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-sm font-medium">Thank you! Your message has been sent to Kunal.</span>
+                        </div>
+                        <button id="close-success" type="button" class="text-emerald-600 dark:text-emerald-400 hover:underline text-xs font-semibold">Dismiss</button>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Your Name</label>
+                                <input type="text" id="name" name="name" required placeholder="e.g. Aarav Sharma"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" required placeholder="you@example.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Write your message here..."
+                                class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all transform hover:-translate-y-0.5">
+                            Send Message
+                        </button>
+                    </form>
+
+                    <!-- Social Media Links: Replace '#' with your actual profile URLs -->
+                    <div class="mt-10 pt-8 border-t border-slate-200 dark:border-slate-800">
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400 text-center mb-4">Or connect with me on</p>
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors">
+                                GitHub
+                            </a>
+                            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer"
+                                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors">
+                                LinkedIn
+                            </a>
+                            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+                                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors">
+                                Instagram
+                            </a>
+                            <a href="mailto:kunal@example.com"
+                                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium transition-colors">
+                                Email
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 7. FOOTER                                  -->
+    <!-- ========================================== -->
+    <footer class="py-8 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+                &copy; <span id="current-year">2026</span> Kunal. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT: THEME, MENU & FORM HANDLING    -->
+    <!-- ========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Set Current Year in Footer
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // 2. Light / Dark Mode Toggle Logic
+            const htmlElement = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('theme-icon-sun');
+            const moonIcon = document.getElementById('theme-icon-moon');
+
+            // Check saved preference or system preference
+            const savedTheme = localStorage.getItem('kunal-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            function applyTheme(isDark) {
+                if (isDark) {
+                    htmlElement.classList.add('dark');
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                } else {
+                    htmlElement.classList.remove('dark');
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                }
+            }
+
+            // Initialize theme on load
+            applyTheme(savedTheme === 'dark' || (!savedTheme && prefersDark));
+
+            // Toggle theme on button click
+            themeToggleBtn.addEventListener('click', () => {
+                const isCurrentlyDark = htmlElement.classList.contains('dark');
+                applyTheme(!isCurrentlyDark);
+                localStorage.setItem('kunal-theme', !isCurrentlyDark ? 'dark' : 'light');
+            });
+
+            // 3. Mobile Navigation Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                openIcon.classList.toggle('hidden', isHidden);
+                closeIcon.classList.toggle('hidden', !isHidden);
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+            // Close mobile menu when a link is clicked
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            // 4. Interactive Contact Form Handling (No Page Reload)
+            const contactForm = document.getElementById('contact-form');
+            const successBox = document.getElementById('form-success');
+            const closeSuccessBtn = document.getElementById('close-success');
+
+            contactForm.addEventListener('submit', (event) => {
+                event.preventDefault(); // Prevent page reload
+                
+                // Show confirmation message
+                successBox.classList.remove('hidden');
+                
+                // Reset form fields
+                contactForm.reset();
+            });
+
+            closeSuccessBtn.addEventListener('click', () => {
+                successBox.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
